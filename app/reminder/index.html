@@ -1,0 +1,380 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#182c4c"><meta name="description" content="Manage household products, services, warranties and expiry dates."><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><title>HomeKeep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+:root{--b:#315bd6;--nav:#182c4c;--bg:#f4f6fb;--line:#e1e6ef;--muted:#667085}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial;color:#1d2939}header{background:var(--nav);color:white;padding:16px max(16px,calc((100% - 1050px)/2));padding-top:max(16px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}h1{font-size:21px;margin:0}.wrap{max-width:1050px;margin:22px auto;padding:0 15px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px}.hidden{display:none!important}.muted{font-size:13px;color:var(--muted)}.field{display:flex;flex-direction:column;gap:5px;margin:0 0 12px}label{font-size:13px;font-weight:bold}input,select,textarea{font:inherit;padding:11px;border:1px solid #cfd6e2;border-radius:8px;width:100%;background:white}textarea{min-height:75px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}button{border:0;border-radius:8px;padding:10px 13px;font-weight:bold;cursor:pointer;background:#edf1f8;color:#344054}.primary{background:var(--b);color:white}.danger{background:#fff0ef;color:#b42318}.row,.tabs,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tabs{margin-bottom:15px}.tab.active{background:var(--b);color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;background:#f6f8fc;border-radius:10px}.stat b{display:block;font-size:24px;margin-top:4px}.item{border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:10px;display:flex;justify-content:space-between;gap:12px;background:#fff}.item h3{font-size:16px;margin:0 0 6px}.badge{padding:4px 8px;border-radius:18px;background:#edf1f6;font-size:12px}.red{background:#ffebe9;color:#b42318}.amber{background:#fff2d6;color:#9a5700}.green{background:#e5f5ed;color:#16794b}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}.notice{padding:10px;border-radius:8px;background:#eef4ff;color:#24418c;margin:10px 0}.error{background:#fff0ef;color:#a52a20}.ok{background:#e8f7ef;color:#17633f}#auth{max-width:430px;margin:6vh auto}.housebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.housebar select{max-width:260px}@media(max-width:650px){.grid,.toolbar{grid-template-columns:1fr}.item{display:block}.actions{margin-top:10px}header{padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top))}.wrap{margin:12px auto;padding:0 10px}.card{padding:14px;border-radius:11px}.stats{gap:6px}.stat{padding:10px 8px;font-size:12px}.stat b{font-size:21px}.tabs{display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{padding:12px 5px;font-size:13px}.housebar select{max-width:none;flex:1;min-width:0}.housebar label{width:100%}input,select,textarea{font-size:16px;min-height:44px}button{min-height:42px}.item .actions button{min-width:90px}}
+</style>
+<style>
+:root{
+ --b:#4169e1;--nav:#142747;--bg:#f3f6fc;--line:#e5eaf3;--muted:#738099;
+ --ink:#18243a;--surface:#fff;--shadow:0 12px 34px rgba(28,48,86,.08);
+ --grad:linear-gradient(135deg,#315bd6 0%,#7048d8 100%);
+}
+*{box-sizing:border-box}
+body{font-family:Inter,Arial,sans-serif;color:var(--ink);background:
+ radial-gradient(circle at 8% 0%,rgba(82,119,232,.09),transparent 28rem),
+ radial-gradient(circle at 100% 18%,rgba(129,92,218,.08),transparent 24rem),var(--bg);min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:rgba(20,39,71,.96);backdrop-filter:blur(14px);
+ box-shadow:0 6px 24px rgba(10,24,49,.16);padding:15px max(18px,calc((100% - 1120px)/2))}
+header h1{font-size:22px;font-weight:800;letter-spacing:-.6px}
+header h1:before{content:"";display:inline-block;width:10px;height:10px;border-radius:4px;background:#8eb4ff;margin-right:10px;box-shadow:0 0 0 5px #ffffff18}
+header small{color:#d5def0}
+header button{background:#ffffff1c;color:white;border:1px solid #ffffff26}
+.wrap{max-width:1120px;margin:28px auto;padding:0 18px}
+.card{border:1px solid rgba(222,229,241,.9);border-radius:18px;padding:21px;margin-bottom:18px;box-shadow:var(--shadow);background:rgba(255,255,255,.96)}
+h2{font-size:20px;letter-spacing:-.45px;margin:0 0 16px;font-weight:800}
+h3{letter-spacing:-.2px}
+button{font-family:inherit;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;border-radius:10px}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(35,58,105,.12)}
+button:active{transform:translateY(0)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4169e144;outline-offset:2px}
+.primary{background:var(--grad);color:#fff;box-shadow:0 7px 16px rgba(65,105,225,.2)}
+.primary:hover{filter:brightness(1.04)}
+input,select,textarea{border:1px solid #d9e0ec;border-radius:10px;padding:12px 13px;color:var(--ink);transition:border .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{border-color:#7794ee;box-shadow:0 0 0 4px #4169e118;outline:0}
+label{font-size:12px;letter-spacing:.25px;text-transform:uppercase;color:#52617a}
+.field{gap:7px;margin-bottom:15px}
+.tabs{gap:8px}
+.tab{background:#eef2f9;color:#53627a;padding:11px 15px}
+.tab.active{background:var(--grad);color:white;box-shadow:0 6px 15px #4169e133}
+.stats{gap:13px}
+.stat{padding:17px;border:1px solid #e7ecf5;background:linear-gradient(145deg,#fff,#f7f9fe);border-radius:15px;color:#65738c;font-weight:600}
+.stat b{font-size:29px;color:#1d2e4d;font-weight:800}
+.item{padding:17px;border:1px solid #e7ecf4;border-radius:14px;box-shadow:0 4px 14px #25395c08;transition:transform .18s,box-shadow .18s}
+.item:hover{transform:translateY(-2px);box-shadow:0 10px 24px #25395c12}
+.item h3{font-size:15px;font-weight:750}
+.badge{font-weight:600}
+.toolbar{margin-bottom:14px}
+.notice{border-radius:11px;padding:12px 14px}
+.housebar{padding:12px 14px;border:1px solid #e4eaf4;border-radius:14px;background:#ffffffc9;box-shadow:0 5px 18px #25395c08}
+.housebar select{max-width:300px}
+#auth{max-width:470px;margin:7vh auto 5vh;padding:0;overflow:hidden;border:0;border-radius:24px;box-shadow:0 24px 70px rgba(27,49,94,.16);background:#fff;animation:authEnter .65s cubic-bezier(.2,.8,.2,1) both}
+#auth:before{content:"";display:block;height:7px;background:var(--grad)}
+#auth .tabs{margin:0;padding:24px 26px 0}
+#auth #loginPane,#auth #regPane{padding:20px 27px 28px}
+#auth #loginPane:before{content:"Welcome back";display:block;font-size:26px;font-weight:800;letter-spacing:-1px;margin:0 0 5px;color:#1b2b49}
+#auth #loginPane:after{content:"Sign in to manage your household essentials.";display:block;color:#78859b;font-size:13px;margin:-1px 0 20px}
+#auth #regPane>p{line-height:1.6;margin-top:0}
+#auth .primary{min-height:48px;font-size:14px}
+#auth input{min-height:47px}
+#authMsg{margin:0 27px 24px}
+#app{animation:appReveal .45s ease both}
+#dash .card,#all .card,#form .card{background:#fff}
+#installBanner{border-left:4px solid #4169e1}
+#tools h3{margin-top:0}
+.actions button{font-size:12px}
+.actions button:before{font-family:"bootstrap-icons";margin-right:6px}
+.actions button:not(.danger):before{content:"\\f4ca"}
+.actions .danger:before{content:"\\f5de"}
+#busyOverlay{position:fixed;inset:0;z-index:10000;background:rgba(14,27,51,.48);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px}
+#busyOverlay.hidden{display:none!important}
+.busy-panel{width:min(340px,92vw);padding:30px 24px;background:#fff;border-radius:22px;text-align:center;box-shadow:0 25px 80px #07152e44;animation:popIn .25s ease}
+.busy-orbit{width:66px;height:66px;margin:0 auto 17px;position:relative;border:4px solid #e8edfb;border-top-color:#4169e1;border-right-color:#8156d7;border-radius:50%;animation:spin .9s linear infinite}
+.busy-orbit:after{content:"";position:absolute;width:10px;height:10px;background:#4169e1;border-radius:50%;top:3px;left:5px;box-shadow:0 0 0 5px #4169e122}
+.busy-panel strong{display:block;font-size:16px;color:#1d2e4d}
+.busy-panel small{display:block;margin-top:6px;color:#7b879c}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes authEnter{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes appReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@media(max-width:650px){
+ .wrap{margin:15px auto;padding:0 11px}
+ .card{padding:16px;border-radius:15px}
+ #auth{margin:5vh 4px 3vh}
+ #auth .tabs{padding:19px 18px 0}
+ #auth #loginPane,#auth #regPane{padding:18px 19px 23px}
+ #authMsg{margin:0 19px 20px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat b{font-size:23px}
+ header{padding-left:14px;padding-right:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+
+<style>
+/* Floating labels */
+.field{min-width:0}
+.float-control{position:relative;display:block;flex:1;min-width:0}
+.float-control>input,.float-control>select,.float-control>textarea{width:100%;padding:20px 12px 8px;min-height:54px}
+.float-control>textarea{padding-top:24px;min-height:92px}
+.float-control>label{position:absolute;z-index:2;left:12px;top:17px;margin:0;padding:0 4px;
+ background:transparent;color:#8490a5;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;
+ pointer-events:none;transform-origin:left top;transition:all .16s ease}
+.float-control.floated>label,.float-control:focus-within>label{top:5px;left:10px;font-size:10px;
+ font-weight:700;color:#4169e1;letter-spacing:.25px}
+.float-control:focus-within>label{color:#4169e1}
+.float-control>input::placeholder,.float-control>textarea::placeholder{color:transparent}
+.float-control .select2-container{width:100%!important}
+.float-control .select2-container .select2-selection--single{height:54px;border:1px solid #d9e0ec;border-radius:10px}
+.float-control .select2-container .select2-selection__rendered{line-height:48px;padding-left:13px;padding-top:7px;color:#18243a}
+.float-control .select2-container .select2-selection__arrow{height:52px;right:8px}
+.float-control.floated .select2-container .select2-selection__rendered{padding-top:7px}
+.float-control .select2-container--open .select2-selection--single,
+.float-control .select2-container--focus .select2-selection--single{border-color:#7794ee;box-shadow:0 0 0 4px #4169e118}
+.select2-dropdown{border:1px solid #d9e0ec;border-radius:10px;overflow:hidden;box-shadow:0 12px 28px #25395c18}
+.select2-search--dropdown .select2-search__field{padding:9px 11px;border-radius:8px}
+.select2-results__option{padding:10px 12px;font-size:13px}
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable{background:#4169e1}
+.select2-container--default .select2-results__option--selected{background:#edf2ff;color:#315bd6}
+.float-control .flatpickr-input{cursor:pointer}
+.flatpickr-calendar{border:1px solid #e5eaf3;border-radius:13px;box-shadow:0 14px 35px #25395c20}
+.flatpickr-day.selected,.flatpickr-day.startRange,.flatpickr-day.endRange{background:#4169e1;border-color:#4169e1}
+/* Dense two-row item layout */
+.item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:13px 15px}
+.item-top{display:grid;grid-template-columns:minmax(180px,1.45fr) minmax(100px,.65fr) minmax(125px,.85fr) minmax(125px,.85fr) minmax(145px,1fr);align-items:center;gap:12px}
+.item-title{min-width:0}
+.item-title h3{margin:0;line-height:1.4;overflow-wrap:anywhere}
+.item-meta{font-size:12px;color:#738099;line-height:1.5}
+.item-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-top:9px;border-top:1px solid #edf0f6}
+.item-remarks{font-size:13px;color:#586780;min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.item-remarks .remarks-label{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#99a3b4;font-weight:700;margin-right:6px}
+.item-actions{display:flex;gap:6px;justify-content:flex-end}
+.item-actions button{width:34px;height:34px;min-width:34px;min-height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;font-size:15px}
+.item-actions .edit-icon{background:#edf2ff;color:#315bd6}
+.item-actions .delete-icon{background:#fff0ef;color:#b42318}
+.item-actions button:before{content:none!important}
+.item-attachment{font-size:12px;margin-top:4px}
+@media(max-width:760px){
+ .item-top{grid-template-columns:1fr 1fr;gap:7px 12px}
+ .item-title{grid-column:1/-1}
+ .item-bottom{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:430px){
+ .item-top{grid-template-columns:1fr 1fr}
+ .item-meta{font-size:11px}
+ .item-bottom{gap:8px}
+ .item-actions button{width:32px;height:32px;min-width:32px}
+}
+</style>
+
+
+<style>
+/* Floating-label overlap correction */
+.float-control{position:relative;display:block;min-width:0}
+.float-control>input:not([type="hidden"]),.float-control>textarea{
+ padding:23px 12px 7px!important;
+}
+.float-control>input:not([type="hidden"])::placeholder,
+.float-control>textarea::placeholder{color:transparent!important;opacity:0!important}
+.float-control>label{z-index:3;top:10px;line-height:1.15;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.float-control.floated>label,.float-control:focus-within>label{top:-5px;font-size:10px;background:#fff}
+.float-control>input.flatpickr-input[readonly]+input,
+.float-control>input.flatpickr-input:not([type="hidden"])+input{width:100%;min-height:54px;padding:23px 12px 7px!important}
+.float-control>input.flatpickr-input[type="hidden"]{display:none}
+.float-control>.select2-container{margin-top:0}
+.float-control .select2-selection__rendered{padding-top:8px!important}
+.float-control.floated .select2-selection__rendered{padding-top:8px!important}
+</style>
+
+</head><body>
+<header><div><h1>HomeKeep</h1><small><i class="bi bi-house-heart-fill"></i> Household products, services & expiry manager</small></div><div id="topUser" class="hidden row"><small id="userLabel"></small><button id="installBtn" class="hidden" onclick="installApp()"><i class="bi bi-download"></i> Install</button><button onclick="logout()"><i class="bi bi-box-arrow-right"></i> Sign out</button></div></header>
+<div id="busyOverlay" class="hidden" aria-live="polite"><div class="busy-panel"><div class="busy-orbit"></div><strong id="busyTitle">Please wait…</strong><small id="busySub">Connecting securely to HomeKeep</small></div></div>
+<div class="wrap"><div id="installBanner" class="card hidden"><b>Install HomeKeep</b><p class="muted">Add HomeKeep to your device home screen for an app-like experience.</p><div class="row"><button class="primary" onclick="installApp()">Install app</button><button onclick="dismissInstall()">Not now</button></div><p id="iosHelp" class="muted hidden">On iPhone/iPad: tap Share, then “Add to Home Screen”.</p></div><section id="auth" class="card"><div class="tabs"><button id="lt" class="tab active" onclick="mode('login')"><i class="bi bi-box-arrow-in-right"></i> Sign in</button><button id="rt" class="tab" onclick="mode('reg')"><i class="bi bi-person-plus"></i> Register</button></div>
+<div id="loginPane"><div class="field"><label>Email</label><input id="le" type="email"></div><div class="field"><label>Password / PIN (8+ characters)</label><input id="lp" type="password"></div><button class="primary" style="width:100%" onclick="login()"><i class="bi bi-box-arrow-in-right"></i> Sign in</button></div>
+<div id="regPane" class="hidden"><p class="muted">Register once, then create a household or join one using its invitation code.</p><div class="field"><label>Name</label><input id="rn"></div><div class="field"><label>Email</label><input id="re" type="email"></div><div class="field"><label>Password / PIN (minimum 8 characters)</label><input id="rp" type="password"></div><button class="primary" style="width:100%" onclick="register()">Create account</button></div><div id="authMsg" class="notice hidden"></div></section>
+<main id="app" class="hidden"><div class="housebar"><label>Household</label><select id="house" onchange="switchHome()"></select><button onclick="$('tools').classList.toggle('hidden')"><i class="bi bi-people"></i> Manage / join households</button></div>
+<div id="tools" class="card hidden"><h3><i class="bi bi-people-fill"></i> Household management</h3><div class="grid"><div><div class="field"><label>Create household</label><input id="hn" placeholder="e.g. Gokul Family"></div><button class="primary" onclick="createHome()">Create</button></div><div><div class="field"><label>Join using invitation code</label><input id="jc" placeholder="Invitation code"></div><button class="primary" onclick="joinHome()">Join</button></div></div><div id="toolMsg" class="notice hidden"></div><button onclick="rotate()">Regenerate invitation code (admin)</button><p class="muted">Share invitation codes privately. Regenerating a code invalidates the previous one.</p></div>
+<div class="tabs"><button class="tab active" data-tab="dash" onclick="tab('dash')"><i class="bi bi-alarm"></i> Expiring soon</button><button class="tab" data-tab="all" onclick="tab('all')"><i class="bi bi-grid"></i> All items</button><button class="tab" data-tab="form" onclick="newItem()"><i class="bi bi-plus-circle"></i> Add item</button></div>
+<section id="dash"><div class="stats"><div class="stat">Expired<b id="ne">0</b></div><div class="stat">Next 30 days<b id="ns">0</b></div><div class="stat">Household items<b id="nt">0</b></div></div><div class="card" style="margin-top:14px"><h2><i class="bi bi-exclamation-circle"></i> Needs attention</h2><div id="soon"></div></div></section>
+<section id="all" class="hidden"><div class="card"><h2><i class="bi bi-collection"></i> All household items</h2><div class="toolbar"><input id="q" placeholder="Search subject / remarks" oninput="renderAll()"><select id="cf" onchange="renderAll()"><option value="">All categories</option></select><select id="sort" onchange="renderAll()"><option value="expiryDate">Expiry date</option><option value="subject">Subject</option><option value="category">Category</option><option value="purchaseDate">Purchase date</option><option value="updatedAt">Recently updated</option></select><select id="dir" onchange="renderAll()"><option value="asc">Ascending</option><option value="desc">Descending</option></select></div><div id="allList"></div></div></section>
+<section id="form" class="hidden"><div class="card"><h2 id="ft">Add item</h2><input id="iid" type="hidden"><div class="grid"><div class="field"><label>Subject *</label><input id="sub"></div><div class="field"><label>Type</label><select id="typ"><option>Product</option><option>Service</option><option>Rental / Hire</option><option>Subscription</option><option>Other</option></select></div>
+<div class="field"><label>Category</label><div class="row"><select id="cat" style="flex:1"></select><input id="newcat" placeholder="New Category" style="flex:1;min-width:100px"><button onclick="addCat()">Add</button></div></div><div class="field"><label>Purchase / hire / start date *</label><input id="pd" type="date"></div><div class="field"><label>Expiry method</label><select id="em" onchange="toggleExpiry()"><option value="date">Specific date</option><option value="duration">Duration from start date</option></select></div><div class="field" id="edbox"><label>Expiry date *</label><input id="ed" type="date"></div><div class="field hidden" id="durbox"><label>Duration</label><div class="row"><input id="dv" type="number" min="1" max="1200" value="1"><select id="du"><option value="days">Days</option><option value="months">Months</option></select></div></div><div class="field"><label>Attachment (max 5 MB)</label><input id="file" type="file"></div><div class="field full"><label>Remarks</label><textarea id="rem"></textarea></div></div><p class="muted">All active members of this household can see and manage its items.</p><div class="row"><button class="primary" onclick="save()"><i class="bi bi-check2-circle"></i> Save item</button><button onclick="tab('all')">Cancel</button></div><div id="fm" class="muted"></div></div></section></main></div>
+<script>
+const API_URL='https://script.google.com/macros/s/AKfycbznbRXtKMKfhGITCCQuCg2c-vnFhXITVi-JqZ-d8HtFVz7zAPxjAD2tuGCi40rwB3Xk/exec';let token='',user=null,homes=[],hid='',items=[],cats=[];const $=x=>document.getElementById(x);
+let busyDepth=0;
+function showBusy(title='Please wait…',sub='Connecting securely to HomeKeep'){
+ busyDepth++;$('busyTitle').textContent=title;$('busySub').textContent=sub;$('busyOverlay').classList.remove('hidden');
+}
+function hideBusy(){busyDepth=Math.max(0,busyDepth-1);if(!busyDepth)$('busyOverlay').classList.add('hidden')}
+function toast(message,icon='success'){
+ if(window.Swal)Swal.fire({toast:true,position:'top-end',icon,title:message,showConfirmButton:false,timer:3000,timerProgressBar:true});
+ else alert(message);
+}
+function popup(message,icon='error',title='HomeKeep'){
+ if(window.Swal)return Swal.fire({icon,title,text:message,confirmButtonColor:'#4169e1'});
+ alert(message);return Promise.resolve();
+}
+async function api(action,p={}){
+ if(!API_URL.startsWith('https://script.google.com/macros/s/'))throw Error('Set API_URL in Index.html to the deployed Apps Script /exec URL.');
+ const labels={login:['Signing you in…','Verifying your account'],register:['Creating your account…','Setting up your HomeKeep profile'],myHouseholds:['Loading households…','Getting your household list'],getData:['Loading your items…','Syncing household data'],saveItem:['Saving item…','Uploading details securely'],deleteItem:['Deleting item…','Updating your household list'],createHousehold:['Creating household…','Preparing your shared space'],joinHousehold:['Joining household…','Checking invitation code'],rotateInvite:['Refreshing invitation code…','Securing household access'],addCategory:['Adding category…','Updating your categories'],logout:['Signing out…','Ending your session']};
+ const label=labels[action]||['Working…','Please wait'];
+ showBusy(...label);
+ try{
+  let r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action,token,...p})});
+  let d=await r.json();if(!d.ok)throw Error(d.error||'API error');return d;
+ }finally{hideBusy()}
+}
+function notice(id,t,bad=false){$(id).textContent=t;$(id).className='notice '+(bad?'error':'ok')}
+function mode(m){$('loginPane').classList.toggle('hidden',m!=='login');$('regPane').classList.toggle('hidden',m!=='reg');$('lt').classList.toggle('active',m==='login');$('rt').classList.toggle('active',m==='reg');$('authMsg').classList.add('hidden')}
+async function login(){try{let d=await api('login',{email:$('le').value,pin:$('lp').value});token=d.token;user=d.user;localStorage.hk=token;await enter();toast('Welcome back! Signed in successfully.')}catch(e){popup(e.message,'error','Sign in failed')}}
+async function register(){try{let d=await api('register',{name:$('rn').value,email:$('re').value,pin:$('rp').value});token=d.token;user=d.user;localStorage.hk=token;await enter();toast('Your HomeKeep account is ready!')}catch(e){popup(e.message,'error','Registration failed')}}
+async function enter(){$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('topUser').classList.remove('hidden');$('userLabel').textContent=user.name+' · '+user.email;await refreshHomes();if(!homes.length)$('tools').classList.remove('hidden')}
+async function refreshHomes(){let d=await api('myHouseholds');homes=d.households;$('house').innerHTML=homes.map(h=>`<option value="${h.householdId}">${esc(h.name)} (${h.role})</option>`).join('');if(homes.length){hid=homes[0].householdId;$('house').value=hid;await loadData()}else{hid='';items=[];render()}}
+async function loadData(){if(!hid)return;let d=await api('getData',{householdId:hid});items=d.items;cats=d.categories;$('cat').innerHTML=cats.map(x=>`<option>${esc(x)}</option>`).join('');$('cf').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');render()}
+async function switchHome(){hid=$('house').value;await loadData()}
+async function createHome(){try{let d=await api('createHousehold',{name:$('hn').value});notice('toolMsg','Created. Invitation code: '+d.inviteCode+' — copy and share privately.');await refreshHomes();hid=d.householdId;$('house').value=hid;await loadData();await popup('Household created. Invitation code: '+d.inviteCode,'success','Household ready')}catch(e){popup(e.message,'error','Could not create household')}}
+async function joinHome(){try{await api('joinHousehold',{inviteCode:$('jc').value});notice('toolMsg','Joined household.');$('jc').value='';await refreshHomes();toast('You joined the household.')}catch(e){popup(e.message,'error','Could not join household')}}
+async function rotate(){try{let d=await api('rotateInvite',{householdId:hid});notice('toolMsg','New invitation code: '+d.inviteCode+' (old code invalidated)');await popup('New invitation code: '+d.inviteCode+'\nThe previous code is now invalid.','success','Invitation code regenerated')}catch(e){popup(e.message,'error','Could not regenerate code')}}
+async function logout(){const answer=window.Swal?await Swal.fire({title:'Sign out of HomeKeep?',text:'You can sign in again at any time.',icon:'question',showCancelButton:true,confirmButtonText:'Sign out',cancelButtonText:'Stay here',confirmButtonColor:'#4169e1'}):{isConfirmed:confirm('Sign out of HomeKeep?')};if(!answer.isConfirmed)return;try{await api('logout')}catch(e){}localStorage.removeItem('hk');location.reload()}
+function tab(t){['dash','all','form'].forEach(x=>$(x).classList.toggle('hidden',x!==t));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='all')renderAll()}
+function newItem(){clearForm();tab('form')}function clearForm(){['iid','sub','pd','ed','rem','newcat'].forEach(x=>$(x).value='');$('typ').value='Product';$('em').value='date';$('dv').value=1;$('du').value='days';$('file').value='';$('ft').textContent='Add item';$('fm').textContent='';toggleExpiry();setTimeout(refreshEnhancedControls,0)}
+function toggleExpiry(){let d=$('em').value==='date';$('edbox').classList.toggle('hidden',!d);$('durbox').classList.toggle('hidden',d)}
+function days(s){let a=new Date();a.setHours(0,0,0,0);return Math.round((new Date(s+'T00:00:00')-a)/86400000)}
+function fmt(s){return s?new Date(s+'T00:00:00').toLocaleDateString('en-IN'):'—'}
+function state(x){let n=days(x.expiryDate);return n<0?['Expired '+(-n)+' day(s) ago','red']:n===0?['Expires today','red']:n<=30?['Expires in '+n+' day(s)','amber']:[n+' days left','green']}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(x){
+ let s=state(x);
+ return `<article class="item">
+  <div class="item-top">
+   <div class="item-title"><h3>${esc(x.subject)} <span class="badge">${esc(x.itemType)}</span></h3></div>
+   <div class="item-meta"><strong>Category</strong><br>${esc(x.category||'—')}</div>
+   <div class="item-meta"><strong>Start date</strong><br>${fmt(x.purchaseDate)}</div>
+   <div class="item-meta"><strong>Expiry date</strong><br>${fmt(x.expiryDate)}</div>
+   <div class="item-meta"><span class="badge ${s[1]}">${s[0]}</span></div>
+  </div>
+  <div class="item-bottom">
+   <div class="item-remarks">${x.remarks?`<span class="remarks-label">Remarks</span>${esc(x.remarks)}`:'<span class="muted">No remarks</span>'}
+    ${x.fileUrl?`<div class="item-attachment"><a href="${esc(x.fileUrl)}" target="_blank" rel="noopener"><i class="bi bi-paperclip"></i> ${esc(x.fileName||'Attachment')}</a></div>`:''}
+   </div>
+   <div class="item-actions">
+    <button class="edit-icon" title="Edit item" aria-label="Edit item" onclick="edit('${x.itemId}')"><i class="bi bi-pencil-square"></i></button>
+    <button class="delete-icon" title="Delete item" aria-label="Delete item" onclick="del('${x.itemId}')"><i class="bi bi-trash3"></i></button>
+   </div>
+  </div>
+ </article>`;
+}
+function render(){let a=[...items].sort((x,y)=>x.expiryDate.localeCompare(y.expiryDate));$('ne').textContent=items.filter(x=>days(x.expiryDate)<0).length;$('ns').textContent=items.filter(x=>days(x.expiryDate)>=0&&days(x.expiryDate)<=30).length;$('nt').textContent=items.length;a=a.filter(x=>days(x.expiryDate)<=30);$('soon').innerHTML=a.length?a.map(card).join(''):'<p class="muted">No expired or soon-to-expire items.</p>';renderAll()}
+function renderAll(){let a=[...items],q=$('q').value.toLowerCase(),c=$('cf').value;if(q)a=a.filter(x=>(x.subject+' '+x.remarks).toLowerCase().includes(q));if(c)a=a.filter(x=>x.category===c);let k=$('sort').value,d=$('dir').value==='asc'?1:-1;a.sort((x,y)=>String(x[k]||'').localeCompare(String(y[k]||''))*d);$('allList').innerHTML=a.length?a.map(card).join(''):'<p class="muted">No items found.</p>'}
+async function edit(id){let x=items.find(z=>z.itemId===id);clearForm();$('iid').value=x.itemId;$('sub').value=x.subject;$('typ').value=x.itemType;$('cat').value=x.category;$('pd').value=x.purchaseDate;$('em').value=x.expiryMode;$('ed').value=x.expiryDate;$('dv').value=x.durationValue||1;$('du').value=x.durationUnit||'days';$('rem').value=x.remarks||'';$('ft').textContent='Edit item';toggleExpiry();tab('form')}
+async function del(id){const answer=window.Swal?await Swal.fire({title:'Delete this item?',text:'This action cannot be undone.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete item',cancelButtonText:'Cancel',confirmButtonColor:'#c0392b'}):{isConfirmed:confirm('Delete this item?')};if(!answer.isConfirmed)return;try{let d=await api('deleteItem',{householdId:hid,itemId:id});items=d.items;render();toast('Item deleted.')}catch(e){popup(e.message,'error','Delete failed')}}
+async function addCat(){try{let d=await api('addCategory',{householdId:hid,name:$('newcat').value});cats=d.categories;$('cat').innerHTML=cats.map(x=>`<option>${esc(x)}</option>`).join('');$('cat').value=$('newcat').value.trim();$('newcat').value='';$('cf').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('')}catch(e){popup(e.message,'error','Could not add category')}}
+function readFile(f){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
+async function save(){try{$('fm').textContent='Saving…';let f=$('file').files[0];if(f&&f.size>5*1024*1024)throw Error('File must be 5 MB or less');let d=await api('saveItem',{householdId:hid,itemId:$('iid').value,subject:$('sub').value,itemType:$('typ').value,category:$('cat').value,purchaseDate:$('pd').value,expiryMode:$('em').value,expiryDate:$('ed').value,durationValue:$('dv').value,durationUnit:$('du').value,remarks:$('rem').value,fileName:f?.name,fileData:f?await readFile(f):null});items=d.items;render();clearForm();tab('all');toast('Item saved successfully.')}catch(e){$('fm').textContent=e.message;popup(e.message,'error','Could not save item')}}
+if(localStorage.hk){token=localStorage.hk;api('myHouseholds').then(async d=>{homes=d.households;user=d.user||{name:'Signed in',email:''};await enter()}).catch(()=>{localStorage.removeItem('hk');token=''})}
+
+
+function setupFloatingLabels(){
+ document.querySelectorAll('.field').forEach(field=>{
+  const fieldLabel=field.querySelector(':scope > label');
+  const controls=[...field.querySelectorAll('input:not([type="hidden"]),select,textarea')];
+  if(!controls.length)return;
+  controls.forEach((el,index)=>{
+   if(el.dataset.floatReady)return;
+   let text=(fieldLabel && index===0)?fieldLabel.textContent.trim():
+     (el.getAttribute('aria-label')||el.id||'');
+   text=text.replace(/\s*\*$/,'').trim()||'Enter value';
+
+   // Keep placeholder text out of the same visual space as the floating label.
+   // The field label is the visible prompt; placeholders are only retained as metadata.
+   if(el.hasAttribute('placeholder')){
+    el.dataset.originalPlaceholder=el.getAttribute('placeholder');
+    el.setAttribute('placeholder','');
+   }
+
+   const holder=document.createElement('span');
+   holder.className='float-control';
+   el.parentNode.insertBefore(holder,el);
+   holder.appendChild(el);
+
+   const lab=document.createElement('label');
+   lab.textContent=text;
+   if(el.id)lab.htmlFor=el.id;
+   holder.insertBefore(lab,el);
+
+   el.dataset.floatReady='1';
+   const update=()=>{
+    const hasValue=el.tagName==='SELECT'?!!el.value:String(el.value||'').length>0;
+    holder.classList.toggle('floated',hasValue||el===document.activeElement);
+   };
+   ['input','change','focus','blur'].forEach(evt=>el.addEventListener(evt,update));
+   update();
+  });
+  if(fieldLabel)fieldLabel.remove();
+ });
+}
+function setupDatePickers(){
+ if(!window.flatpickr)return;
+ ['pd','ed'].forEach(id=>{
+  const el=$(id);if(!el||el._flatpickr)return;
+  flatpickr(el,{
+   dateFormat:'Y-m-d',
+   altInput:true,
+   altFormat:'d/m/Y',
+   allowInput:true,
+   disableMobile:true,
+   onReady:(_selected,_date,fp)=>{
+    const visible=fp.altInput;
+    if(!visible)return;
+    visible.setAttribute('placeholder','');
+    visible.dataset.floatReady='1';
+    visible.setAttribute('aria-label',id==='pd'?'Purchase / hire / start date':'Expiry date');
+    const holder=el.closest('.float-control');
+    if(holder){
+     // Flatpickr inserts its display input beside the original ISO input.
+     holder.insertBefore(visible,el.nextSibling);
+     const update=()=>holder.classList.toggle('floated',
+      !!visible.value||visible===document.activeElement);
+     ['input','change','focus','blur'].forEach(evt=>visible.addEventListener(evt,update));
+     update();
+    }
+   }
+  });
+ });
+}
+function setupSelect2(){
+ if(!window.jQuery||!jQuery.fn.select2)return;
+ jQuery('select').each(function(){
+  const $el=jQuery(this);
+  if($el.hasClass('select2-hidden-accessible'))return;
+  $el.select2({width:'100%',minimumResultsForSearch:0,dropdownAutoWidth:true,
+   tags:true,selectOnClose:false,createTag:function(params){
+    const term=jQuery.trim(params.term||'');
+    if(!term)return null;
+    return {id:term,text:term,newTag:true};
+   },
+   insertTag:function(data,tag){data.push(tag);},
+   placeholder:$el.find('option[value=""]').first().text()||'Type or select an option',
+   allowClear:!!$el.find('option[value=""]').length});
+  $el.on('select2:open',function(){
+   setTimeout(()=>{const search=document.querySelector('.select2-container--open .select2-search__field');if(search)search.focus();},0);
+  });
+  $el.on('change.select2Float',function(){
+   const holder=this.closest('.float-control');
+   if(holder)holder.classList.toggle('floated',!!this.value);
+  });
+  $el.on('select2:select select2:clear',function(){
+   const holder=this.closest('.float-control');
+   if(holder)holder.classList.toggle('floated',!!this.value);
+  });
+ });
+}
+function refreshEnhancedControls(){
+ setupFloatingLabels();
+ setupDatePickers();
+ setupSelect2();
+}
+document.addEventListener('DOMContentLoaded',refreshEnhancedControls);
+
+const selectObserver=new MutationObserver(()=>{setupSelect2();});
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('select').forEach(el=>selectObserver.observe(el,{childList:true,subtree:true}));
+});
+
+
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;if(!localStorage.getItem('hk_install_dismissed')){$('installBanner').classList.remove('hidden');$('installBtn').classList.remove('hidden')}});
+window.addEventListener('appinstalled',()=>{$('installBanner').classList.add('hidden');$('installBtn').classList.add('hidden');installPrompt=null});
+async function installApp(){if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBanner').classList.add('hidden')}else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){$('iosHelp').classList.remove('hidden');$('installBanner').classList.remove('hidden')}else{popup('Open your browser menu and choose “Install app” or “Add to Home screen”.','info','Install HomeKeep')}}
+function dismissInstall(){localStorage.setItem('hk_install_dismissed','1');$('installBanner').classList.add('hidden')}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error))}
+</script></body></html>
