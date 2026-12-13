@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "HomeKeep - Household Expiry Manager",
+  "short_name": "HomeKeep",
+  "description": "Manage household products, services, warranties and expiry dates.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6fb",
+  "theme_color": "#182c4c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
