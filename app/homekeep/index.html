@@ -3,8 +3,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -106,7 +106,7 @@ label{font-size:12px;letter-spacing:.25px;text-transform:uppercase;color:#52617a
 .float-control{position:relative;display:block;flex:1;min-width:0}
 .float-control>input,.float-control>select,.float-control>textarea{width:100%;padding:20px 12px 8px;min-height:54px}
 .float-control>textarea{padding-top:24px;min-height:92px}
-.float-control>label{position:absolute;z-index:2;left:12px;top:10px;margin:0;padding:0 4px;
+.float-control>label{position:absolute;z-index:2;left:12px;top:17px;margin:0;padding:0 4px;
  background:transparent;color:#8490a5;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;
  pointer-events:none;transform-origin:left top;transition:all .16s ease}
 .float-control.floated>label,.float-control:focus-within>label{top:5px;left:10px;font-size:10px;
@@ -125,9 +125,6 @@ label{font-size:12px;letter-spacing:.25px;text-transform:uppercase;color:#52617a
 .select2-results__option{padding:10px 12px;font-size:13px}
 .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable{background:#4169e1}
 .select2-container--default .select2-results__option--selected{background:#edf2ff;color:#315bd6}
-.float-control .flatpickr-input{cursor:pointer}
-.flatpickr-calendar{border:1px solid #e5eaf3;border-radius:13px;box-shadow:0 14px 35px #25395c20}
-.flatpickr-day.selected,.flatpickr-day.startRange,.flatpickr-day.endRange{background:#4169e1;border-color:#4169e1}
 /* Dense two-row item layout */
 .item{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:13px 15px}
 .item-top{display:grid;grid-template-columns:minmax(180px,1.45fr) minmax(100px,.65fr) minmax(125px,.85fr) minmax(125px,.85fr) minmax(145px,1fr);align-items:center;gap:12px}
@@ -158,23 +155,39 @@ label{font-size:12px;letter-spacing:.25px;text-transform:uppercase;color:#52617a
 
 
 <style>
-/* Floating-label overlap correction */
+/* Floating-label positioning and clipping */
 .float-control{position:relative;display:block;min-width:0}
 .float-control>input:not([type="hidden"]),.float-control>textarea{
  padding:23px 12px 7px!important;
 }
 .float-control>input:not([type="hidden"])::placeholder,
 .float-control>textarea::placeholder{color:transparent!important;opacity:0!important}
-.float-control>label{z-index:3;top:17px;line-height:1.15;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
-.float-control.floated>label,.float-control:focus-within>label{top:-5px;font-size:10px;background: #ffffff8a;}
-.float-control>input.flatpickr-input[readonly]+input,
-.float-control>input.flatpickr-input:not([type="hidden"])+input{width:100%;min-height:54px;padding:23px 12px 7px!important}
-.float-control>input.flatpickr-input[type="hidden"]{display:none}
+.float-control>label{
+ z-index:3;top:10px!important;line-height:1.15;white-space:nowrap;
+ max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;
+}
+.float-control.floated>label,.float-control:focus-within>label{
+ top:-5px!important;font-size:10px;background:#ffffff8a;
+}
 .float-control>.select2-container{margin-top:0}
 .float-control .select2-selection__rendered{padding-top:8px!important}
 .float-control.floated .select2-selection__rendered{padding-top:8px!important}
 </style>
 
+<style>
+/* Flatpickr: keep the month selector and year input visible and independently usable. */
+.flatpickr-calendar{z-index:99999!important;width:307px;box-shadow:0 10px 30px #172b4d2b;border:1px solid var(--border,#dce3ef);border-radius:12px;overflow:visible}
+.flatpickr-months{display:flex!important;align-items:center;visibility:visible!important;height:40px}
+.flatpickr-months .flatpickr-month{height:40px;overflow:visible;flex:1}
+.flatpickr-current-month{display:flex!important;align-items:center;justify-content:center;gap:5px;left:0!important;width:100%!important;padding-top:0!important;height:40px;visibility:visible!important}
+.flatpickr-current-month .flatpickr-monthDropdown-months{display:inline-block!important;visibility:visible!important;opacity:1!important;width:auto!important;min-width:100px;max-width:145px;height:30px;padding:2px 22px 2px 7px!important;margin:0!important;border:1px solid #d5ddeb!important;border-radius:6px!important;background-color:#fff!important;color:#26344a!important;font-size:14px!important;line-height:normal!important;appearance:auto!important;-webkit-appearance:menulist!important;pointer-events:auto!important}
+.flatpickr-current-month input.cur-year{display:inline-block!important;visibility:visible!important;opacity:1!important;width:62px!important;min-width:62px;height:30px;padding:2px 4px!important;margin:0!important;border:1px solid #d5ddeb!important;border-radius:6px!important;background:#fff!important;color:#26344a!important;font-size:14px!important;font-weight:600!important;pointer-events:auto!important}
+.flatpickr-prev-month,.flatpickr-next-month{z-index:2!important;visibility:visible!important;opacity:1!important;padding:8px!important}
+.flatpickr-day{border-radius:7px}
+.flatpickr-day.selected,.flatpickr-day.startRange,.flatpickr-day.endRange{background:#4169e1;border-color:#4169e1}
+.flatpickr-visible-input{cursor:pointer}
+@media(max-width:420px){.flatpickr-calendar{width:290px}.flatpickr-current-month .flatpickr-monthDropdown-months{min-width:90px}}
+</style>
 
 <style>
 :root{--page-bg:#f3f6fc;--surface:#fff;--surface-2:#f7f9fd;--text:#18243a;--muted-text:#738099;--border:#e5eaf3;--nav-bg:#172b4d;--nav-text:#fff;color-scheme:light}
@@ -260,7 +273,7 @@ button:not(.primary):not(.danger):not(.header-icon){background:var(--surface-2);
 </section>
 </main></div>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbywI13eaNb-1sbgJhDaVLRDzGFOOsBU5PToqgc69DUurYTmUqMs0avACCpXeEnW7CXb/exec';let token='',user=null,homes=[],hid='',items=[],cats=[];const $=x=>document.getElementById(x);
+const API_URL='https://script.google.com/macros/s/AKfycbznbRXtKMKfhGITCCQuCg2c-vnFhXITVi-JqZ-d8HtFVz7zAPxjAD2tuGCi40rwB3Xk/exec';let token='',user=null,homes=[],hid='',items=[],cats=[];const $=x=>document.getElementById(x);
 let busyDepth=0;
 function showBusy(title='Please wait…',sub='Connecting securely to HomeKeep'){
  busyDepth++;$('busyTitle').textContent=title;$('busySub').textContent=sub;$('busyOverlay').classList.remove('hidden');
@@ -297,7 +310,7 @@ async function joinHome(){try{await api('joinHousehold',{inviteCode:$('jc').valu
 async function rotate(){try{let d=await api('rotateInvite',{householdId:hid});notice('toolMsg','New invitation code: '+d.inviteCode+' (old code invalidated)');await popup('New invitation code: '+d.inviteCode+'\nThe previous code is now invalid.','success','Invitation code regenerated')}catch(e){popup(e.message,'error','Could not regenerate code')}}
 async function logout(){const answer=window.Swal?await Swal.fire({title:'Sign out of HomeKeep?',text:'You can sign in again at any time.',icon:'question',showCancelButton:true,confirmButtonText:'Sign out',cancelButtonText:'Stay here',confirmButtonColor:'#4169e1'}):{isConfirmed:confirm('Sign out of HomeKeep?')};if(!answer.isConfirmed)return;try{await api('logout')}catch(e){}localStorage.removeItem('hk');location.reload()}
 function tab(t){['dash','all','form'].forEach(x=>$(x).classList.toggle('hidden',x!==t));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));if(t==='all')renderAll()}
-function newItem(){clearForm();tab('form')}function clearForm(){['iid','sub','pd','ed','rem','newcat'].forEach(x=>$(x).value='');$('typ').value='Product';$('em').value='date';$('dv').value=1;$('du').value='days';$('file').value='';$('ft').textContent='Add item';$('fm').textContent='';toggleExpiry();setTimeout(refreshEnhancedControls,0)}
+function newItem(){clearForm();tab('form')}function clearForm(){['iid','sub','rem','newcat'].forEach(x=>$(x).value='');setHomeKeepDate('pd','');setHomeKeepDate('ed','');$('typ').value='Product';$('em').value='date';$('dv').value=1;$('du').value='days';$('file').value='';$('ft').textContent='Add item';$('fm').textContent='';toggleExpiry();setTimeout(refreshEnhancedControls,0)}
 function toggleExpiry(){let d=$('em').value==='date';$('edbox').classList.toggle('hidden',!d);$('durbox').classList.toggle('hidden',d)}
 function days(s){let a=new Date();a.setHours(0,0,0,0);return Math.round((new Date(s+'T00:00:00')-a)/86400000)}
 function fmt(s){return s?new Date(s+'T00:00:00').toLocaleDateString('en-IN'):'—'}
@@ -327,7 +340,7 @@ function card(x){
 }
 function render(){let a=[...items].sort((x,y)=>x.expiryDate.localeCompare(y.expiryDate));$('ne').textContent=items.filter(x=>days(x.expiryDate)<0).length;$('ns').textContent=items.filter(x=>days(x.expiryDate)>=0&&days(x.expiryDate)<=30).length;$('nt').textContent=items.length;a=a.filter(x=>days(x.expiryDate)<=30);$('soon').innerHTML=a.length?a.map(card).join(''):'<p class="muted">No expired or soon-to-expire items.</p>';renderAll()}
 function renderAll(){let a=[...items],q=$('q').value.toLowerCase(),c=$('cf').value;if(q)a=a.filter(x=>(x.subject+' '+x.remarks).toLowerCase().includes(q));if(c)a=a.filter(x=>x.category===c);let k=$('sort').value,d=$('dir').value==='asc'?1:-1;a.sort((x,y)=>String(x[k]||'').localeCompare(String(y[k]||''))*d);$('allList').innerHTML=a.length?a.map(card).join(''):'<p class="muted">No items found.</p>'}
-async function edit(id){let x=items.find(z=>z.itemId===id);clearForm();$('iid').value=x.itemId;$('sub').value=x.subject;$('typ').value=x.itemType;$('cat').value=x.category;$('pd').value=x.purchaseDate;$('em').value=x.expiryMode;$('ed').value=x.expiryDate;$('dv').value=x.durationValue||1;$('du').value=x.durationUnit||'days';$('rem').value=x.remarks||'';$('ft').textContent='Edit item';toggleExpiry();tab('form')}
+async function edit(id){let x=items.find(z=>z.itemId===id);clearForm();$('iid').value=x.itemId;$('sub').value=x.subject;$('typ').value=x.itemType;$('cat').value=x.category;setHomeKeepDate('pd',x.purchaseDate);$('em').value=x.expiryMode;setHomeKeepDate('ed',x.expiryDate);$('dv').value=x.durationValue||1;$('du').value=x.durationUnit||'days';$('rem').value=x.remarks||'';$('ft').textContent='Edit item';toggleExpiry();tab('form')}
 async function del(id){const answer=window.Swal?await Swal.fire({title:'Delete this item?',text:'This reminder will be removed from the active list. Its previous version will remain in history.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete item',cancelButtonText:'Cancel',confirmButtonColor:'#c0392b'}):{isConfirmed:confirm('Delete this item?')};if(!answer.isConfirmed)return;try{let d=await api('deleteItem',{householdId:hid,itemId:id});items=d.items;updateSubjectSuggestions();render();toast('Item deleted.')}catch(e){popup(e.message,'error','Delete failed')}}
 async function addCat(){try{let d=await api('addCategory',{householdId:hid,name:$('newcat').value});cats=d.categories;$('cat').innerHTML=cats.map(x=>`<option>${esc(x)}</option>`).join('');$('cat').value=$('newcat').value.trim();$('newcat').value='';$('cf').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('')}catch(e){popup(e.message,'error','Could not add category')}}
 function readFile(f){return new Promise((ok,no)=>{let r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)})}
@@ -375,8 +388,8 @@ function renderDocs(){
  $('docsList').innerHTML=a.length?a.map(x=>`<article class="doc-card"><div><h3>${esc(x.subject)}</h3><div class="doc-meta"><b>${esc(x.category||'Uncategorised')}</b> · Created ${fmt(x.documentDate)}<br>${x.remarks?esc(x.remarks)+'<br>':''}<a href="${esc(x.fileUrl)}" target="_blank" rel="noopener"><i class="bi bi-paperclip"></i> ${esc(x.fileName||'Open document')}</a></div></div><div class="doc-actions"><button title="Open" onclick="window.open('${esc(x.fileUrl)}','_blank','noopener')"><i class="bi bi-box-arrow-up-right"></i></button><button title="Edit" onclick="editDoc('${x.documentId}')"><i class="bi bi-pencil-square"></i></button><button class="danger" title="Delete" onclick="delDoc('${x.documentId}')"><i class="bi bi-trash3"></i></button></div></article>`).join(''):'<p class="muted">No documents stored yet.</p>';
 }
 function showDocForm(show=true){$('docForm').classList.toggle('hidden',!show);if(!show){clearDocForm();return}$('docSubject').focus()}
-function clearDocForm(){['docId','docSubject','docDate','docRemarks','newDocCategory'].forEach(id=>$(id).value='');$('docFile').value='';$('docFormTitle').textContent='Add document';$('docFileHint').textContent='(required for new documents)'}
-function editDoc(id){let x=documentsData.find(z=>z.documentId===id);if(!x)return;showDocForm();$('docId').value=x.documentId;$('docSubject').value=x.subject;$('docCategory').value=x.category;$('docDate').value=x.documentDate;$('docRemarks').value=x.remarks||'';$('docFormTitle').textContent='Edit document';$('docFileHint').textContent='(leave empty to keep current file)';$('docForm').scrollIntoView({behavior:'smooth',block:'start'});refreshEnhancedControls()}
+function clearDocForm(){['docId','docSubject','docRemarks','newDocCategory'].forEach(id=>$(id).value='');setHomeKeepDate('docDate','');$('docFile').value='';$('docFormTitle').textContent='Add document';$('docFileHint').textContent='(required for new documents)'}
+function editDoc(id){let x=documentsData.find(z=>z.documentId===id);if(!x)return;showDocForm();$('docId').value=x.documentId;$('docSubject').value=x.subject;$('docCategory').value=x.category;setHomeKeepDate('docDate',x.documentDate);$('docRemarks').value=x.remarks||'';$('docFormTitle').textContent='Edit document';$('docFileHint').textContent='(leave empty to keep current file)';$('docForm').scrollIntoView({behavior:'smooth',block:'start'});refreshEnhancedControls()}
 async function addDocCategory(){try{let d=await api('addDocumentCategory',{householdId:hid,name:$('newDocCategory').value});docCategories=d.categories;$('docCategory').innerHTML=docCategories.map(x=>`<option>${esc(x)}</option>`).join('');$('docFilter').innerHTML='<option value="">All categories</option>'+docCategories.map(x=>`<option>${esc(x)}</option>`).join('');$('docCategory').value=$('newDocCategory').value.trim();$('newDocCategory').value='';toast('Document category added')}catch(e){popup(e.message,'error','Could not add category')}}
 async function saveDoc(){try{let f=$('docFile').files[0];if(f&&f.size>5*1024*1024)throw Error('File must be 5 MB or less');if(!$('docId').value&&!f)throw Error('Please choose a document file');let d=await api('saveDocument',{householdId:hid,documentId:$('docId').value,subject:$('docSubject').value,category:$('docCategory').value,documentDate:$('docDate').value,remarks:$('docRemarks').value,fileName:f?.name,fileData:f?await readFile(f):null});documentsData=d.documents||[];renderDocs();showDocForm(false);toast('Document saved to the vault')}catch(e){popup(e.message,'error','Could not save document')}}
 async function delDoc(id){const a=window.Swal?await Swal.fire({title:'Delete this document?',text:'It will be removed from the vault and its unshared Drive file may be moved to trash.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#c0392b'}):{isConfirmed:confirm('Delete document?')};if(!a.isConfirmed)return;try{let d=await api('deleteDocument',{householdId:hid,documentId:id});documentsData=d.documents||[];renderDocs();toast('Document deleted')}catch(e){popup(e.message,'error','Delete failed')}}
@@ -434,37 +447,58 @@ function setupFloatingLabels(){
  });
 }
 function setupDatePickers(){
- if(!window.flatpickr)return;
+ if(typeof window.flatpickr!=='function')return;
  ['pd','ed','docDate'].forEach(id=>{
   const el=$(id);if(!el||el._flatpickr)return;
-  flatpickr(el,{
+  // Keep the original input as the ISO value submitted to Apps Script.
+  el.type='text';
+  el.value=el.value||'';
+  el.removeAttribute('placeholder');
+  el.setAttribute('autocomplete','off');
+  const holder=el.closest('.float-control');
+  const label=holder&&holder.querySelector(':scope > label');
+  const fp=flatpickr(el,{
    dateFormat:'Y-m-d',
    altInput:true,
    altFormat:'d/m/Y',
    allowInput:true,
    disableMobile:true,
-   onReady:(_selected,_date,fp)=>{
-    const visible=fp.altInput;
-    if(!visible)return;
-    visible.setAttribute('placeholder','');
-    visible.dataset.floatReady='1';
-    visible.setAttribute('aria-label',id==='pd'?'Purchase / hire / start date':id==='docDate'?'Date of creation':'Expiry date');
-    const holder=el.closest('.float-control');
-    if(holder){
-     // Flatpickr inserts its display input beside the original ISO input.
-     holder.insertBefore(visible,el.nextSibling);
-     const update=()=>holder.classList.toggle('floated',
-      !!visible.value||visible===document.activeElement);
-     ['input','change','focus','blur'].forEach(evt=>visible.addEventListener(evt,update));
-     update();
+   monthSelectorType:'dropdown',
+   clickOpens:true,
+   onReady:function(_dates,_dateStr,instance){
+    const visible=instance.altInput;
+    if(visible){
+     visible.classList.add('flatpickr-visible-input');
+     visible.removeAttribute('placeholder');
+     visible.setAttribute('autocomplete','off');
+     visible.id=id+'_display';
+     if(holder){
+      // Keep the visible input inside the same floating-label wrapper.
+      holder.insertBefore(visible,el.nextSibling);
+      if(label)label.htmlFor=visible.id;
+      const update=()=>holder.classList.toggle('floated',!!visible.value||visible===document.activeElement);
+      ['input','change','focus','blur'].forEach(evt=>visible.addEventListener(evt,update));
+      update();
+     }
     }
+   },
+   onChange:function(_dates,_dateStr,instance){
+    const visible=instance.altInput;
+    if(holder&&visible)holder.classList.toggle('floated',!!visible.value);
    }
   });
  });
 }
+function setHomeKeepDate(id,value){
+ const el=$(id);if(!el)return;
+ if(el._flatpickr){if(value)el._flatpickr.setDate(value,false,'Y-m-d');else el._flatpickr.clear();}
+ else el.value=value||'';
+ const holder=el.closest('.float-control');
+ if(holder){const visible=el._flatpickr&&el._flatpickr.altInput;holder.classList.toggle('floated',!!(visible?visible.value:el.value));}
+}
 function setupSelect2(){
  if(!window.jQuery||!jQuery.fn.select2)return;
- jQuery('select').each(function(){
+ jQuery('select').not('.flatpickr-monthDropdown-months').each(function(){
   const $el=jQuery(this);
   if($el.hasClass('select2-hidden-accessible'))return;
   $el.select2({width:'100%',minimumResultsForSearch:0,dropdownAutoWidth:true,
