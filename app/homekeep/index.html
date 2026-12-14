@@ -260,11 +260,13 @@ button:not(.primary):not(.danger):not(.header-icon){background:var(--surface-2);
   <div id="docForm" class="doc-form hidden"><h3 id="docFormTitle">Add document</h3><input id="docId" type="hidden">
    <div class="grid">
     <div class="field"><label>Subject *</label><input id="docSubject" placeholder="Document subject"></div>
-    <div class="field"><label>Category</label><div class="row doc-category-row"><select id="docCategory"></select><input id="newDocCategory" placeholder="New category"><button onclick="addDocCategory()">Add</button></div></div>
+    <div class="field"><label>Category</label><div class="row doc-category-row"><select id="docCategory"><option value="">Select category</option></select><input id="newDocCategory" placeholder="New category"><button onclick="addDocCategory()">Add</button></div></div>
     <div class="field"><label>Date of creation *</label><input id="docDate" type="date"></div>
     <div class="field"><label>Document upload <span id="docFileHint" class="muted"></span></label><input id="docFile" type="file"></div>
+    <div class="field"><label>Document visibility</label><select id="docVisibility"><option value="household">All household team</option><option value="private">Only me</option></select></div>
     <div class="field full"><label>Remarks</label><textarea id="docRemarks" placeholder="Optional notes"></textarea></div>
    </div>
+   <p class="muted">Choose whether this document is shared with the household team or visible only to you.</p>
    <div class="row"><button class="primary" onclick="saveDoc()"><i class="bi bi-check2-circle"></i> Save document</button><button onclick="showDocForm(false)">Cancel</button></div>
   </div>
   <div class="toolbar doc-toolbar"><input id="docSearch" placeholder="Search documents" oninput="renderDocs()"><select id="docFilter" onchange="renderDocs()"><option value="">All categories</option></select></div>
@@ -273,7 +275,7 @@ button:not(.primary):not(.danger):not(.header-icon){background:var(--surface-2);
 </section>
 </main></div>
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbxJz94nLdo4h2L_WMR1xTFUEWUN086x73PUMIXufGlv7qNwmiFlKeLEdLp0catpKASf/exec';let token='',user=null,homes=[],hid='',items=[],cats=[];const $=x=>document.getElementById(x);
+const API_URL='https://script.google.com/macros/s/AKfycbw78bWXrubPnJVCv1AU_iCAwrgLBcQsfedpUdmqswJIg-IEdoM8XXpbXuSZ1WNBlN1_/exec';let token='',user=null,homes=[],hid='',items=[],cats=[];const $=x=>document.getElementById(x);
 let busyDepth=0;
 function showBusy(title='Please wait…',sub='Connecting securely to HomeKeep'){
  busyDepth++;$('busyTitle').textContent=title;$('busySub').textContent=sub;$('busyOverlay').classList.remove('hidden');
@@ -382,7 +384,7 @@ let documentsData=[],docCategories=[];
 async function loadDocs(){
  if(!hid)return;
  try{const d=await api('getDocuments',{householdId:hid});documentsData=d.documents||[];docCategories=d.categories||[];
-  $('docCategory').innerHTML=docCategories.map(x=>`<option>${esc(x)}</option>`).join('');
+  $('docCategory').innerHTML='<option value="">Select category</option>'+docCategories.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
   $('docFilter').innerHTML='<option value="">All categories</option>'+docCategories.map(x=>`<option>${esc(x)}</option>`).join('');
   renderDocs();
  }catch(e){popup(e.message,'error','Could not load documents')}
@@ -390,13 +392,40 @@ async function loadDocs(){
 function renderDocs(){
  const q=($('docSearch')?.value||'').toLowerCase(),c=$('docFilter')?.value||'';
  let a=documentsData.filter(x=>(!q||(x.subject+' '+x.remarks+' '+x.fileName).toLowerCase().includes(q))&&(!c||x.category===c));
- $('docsList').innerHTML=a.length?a.map(x=>`<article class="doc-card"><div><h3>${esc(x.subject)}</h3><div class="doc-meta"><b>${esc(x.category||'Uncategorised')}</b> · Created ${fmt(x.documentDate)}<br>${x.remarks?esc(x.remarks)+'<br>':''}<a href="${esc(x.fileUrl)}" target="_blank" rel="noopener"><i class="bi bi-paperclip"></i> ${esc(x.fileName||'Open document')}</a></div></div><div class="doc-actions"><button title="Open" onclick="window.open('${esc(x.fileUrl)}','_blank','noopener')"><i class="bi bi-box-arrow-up-right"></i></button><button title="Edit" onclick="editDoc('${x.documentId}')"><i class="bi bi-pencil-square"></i></button><button class="danger" title="Delete" onclick="delDoc('${x.documentId}')"><i class="bi bi-trash3"></i></button></div></article>`).join(''):'<p class="muted">No documents stored yet.</p>';
+ $('docsList').innerHTML=a.length?a.map(x=>`<article class="doc-card"><div><h3>${esc(x.subject)} <span class="badge">${x.visibility==='private'?'Only me':'Household team'}</span></h3><div class="doc-meta"><b>${esc(x.category||'Uncategorised')}</b> · Created ${fmt(x.documentDate)}<br>${x.remarks?esc(x.remarks)+'<br>':''}<a href="${esc(x.fileUrl)}" target="_blank" rel="noopener"><i class="bi bi-paperclip"></i> ${esc(x.fileName||'Open document')}</a></div></div><div class="doc-actions"><button title="Open" onclick="window.open('${esc(x.fileUrl)}','_blank','noopener')"><i class="bi bi-box-arrow-up-right"></i></button><button title="Edit" onclick="editDoc('${x.documentId}')"><i class="bi bi-pencil-square"></i></button><button class="danger" title="Delete" onclick="delDoc('${x.documentId}')"><i class="bi bi-trash3"></i></button></div></article>`).join(''):'<p class="muted">No documents stored yet.</p>';
 }
 function showDocForm(show=true){$('docForm').classList.toggle('hidden',!show);if(!show){clearDocForm();return}$('docSubject').focus()}
-function clearDocForm(){['docId','docSubject','docRemarks','newDocCategory'].forEach(id=>$(id).value='');setHomeKeepDate('docDate','');$('docFile').value='';$('docFormTitle').textContent='Add document';$('docFileHint').textContent='(required for new documents)'}
-function editDoc(id){let x=documentsData.find(z=>z.documentId===id);if(!x)return;showDocForm();$('docId').value=x.documentId;$('docSubject').value=x.subject;$('docCategory').value=x.category;setHomeKeepDate('docDate',x.documentDate);$('docRemarks').value=x.remarks||'';$('docFormTitle').textContent='Edit document';$('docFileHint').textContent='(leave empty to keep current file)';$('docForm').scrollIntoView({behavior:'smooth',block:'start'});refreshEnhancedControls()}
-async function addDocCategory(){try{let d=await api('addDocumentCategory',{householdId:hid,name:$('newDocCategory').value});docCategories=d.categories;$('docCategory').innerHTML=docCategories.map(x=>`<option>${esc(x)}</option>`).join('');$('docFilter').innerHTML='<option value="">All categories</option>'+docCategories.map(x=>`<option>${esc(x)}</option>`).join('');$('docCategory').value=$('newDocCategory').value.trim();$('newDocCategory').value='';toast('Document category added')}catch(e){popup(e.message,'error','Could not add category')}}
-async function saveDoc(){try{let f=$('docFile').files[0];if(f&&f.size>5*1024*1024)throw Error('File must be 5 MB or less');if(!$('docId').value&&!f)throw Error('Please choose a document file');let d=await api('saveDocument',{householdId:hid,documentId:$('docId').value,subject:$('docSubject').value,category:$('docCategory').value,documentDate:$('docDate').value,remarks:$('docRemarks').value,fileName:f?.name,fileData:f?await readFile(f):null});documentsData=d.documents||[];renderDocs();showDocForm(false);toast('Document saved to the vault')}catch(e){popup(e.message,'error','Could not save document')}}
+function clearDocForm(){['docId','docSubject','docRemarks','newDocCategory'].forEach(id=>$(id).value='');setHomeKeepDate('docDate','');$('docVisibility').value='household';$('docFile').value='';$('docFormTitle').textContent='Add document';$('docFileHint').textContent='(required for new documents)'}
+function editDoc(id){let x=documentsData.find(z=>z.documentId===id);if(!x)return;showDocForm();$('docId').value=x.documentId;$('docSubject').value=x.subject;$('docCategory').value=x.category;setHomeKeepDate('docDate',x.documentDate);$('docRemarks').value=x.remarks||'';$('docVisibility').value=x.visibility||'household';$('docFormTitle').textContent='Edit document';$('docFileHint').textContent='(leave empty to keep current file)';$('docForm').scrollIntoView({behavior:'smooth',block:'start'});refreshEnhancedControls()}
+async function addDocCategory(){try{let d=await api('addDocumentCategory',{householdId:hid,name:$('newDocCategory').value});docCategories=d.categories;$('docCategory').innerHTML='<option value="">Select category</option>'+docCategories.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('docFilter').innerHTML='<option value="">All categories</option>'+docCategories.map(x=>`<option>${esc(x)}</option>`).join('');$('docCategory').value=$('newDocCategory').value.trim();$('newDocCategory').value='';toast('Document category added')}catch(e){popup(e.message,'error','Could not add category')}}
+async function saveDoc(){
+ let d;
+ try{
+  const f=$('docFile')?.files?.[0];
+  if(f&&f.size>5*1024*1024)throw Error('File must be 5 MB or less');
+  if(!$('docId')?.value&&!f)throw Error('Please choose a document file');
+  d=await api('saveDocument',{
+   householdId:hid,
+   documentId:$('docId')?.value||'',
+   subject:$('docSubject')?.value||'',
+   category:$('docCategory')?.value||'',
+   documentDate:$('docDate')?.value||'',
+   remarks:$('docRemarks')?.value||'',
+   visibility:$('docVisibility')?.value||'household',
+   fileName:f?.name,
+   fileData:f?await readFile(f):null
+  });
+ }catch(e){
+  popup(e?.message||String(e),'error','Could not save document');
+  return;
+ }
+
+ // The server has confirmed the save. UI refresh errors must not be reported as save failures.
+ documentsData=Array.isArray(d.documents)?d.documents:documentsData;
+ try{renderDocs();}catch(uiError){console.warn('Document list refresh failed:',uiError);}
+ try{showDocForm(false);}catch(uiError){console.warn('Document form reset failed:',uiError);}
+ toast('Document saved to the vault');
+}
 async function delDoc(id){const a=window.Swal?await Swal.fire({title:'Delete this document?',text:'It will be removed from the vault and its unshared Drive file may be moved to trash.',icon:'warning',showCancelButton:true,confirmButtonText:'Delete',confirmButtonColor:'#c0392b'}):{isConfirmed:confirm('Delete document?')};if(!a.isConfirmed)return;try{let d=await api('deleteDocument',{householdId:hid,documentId:id});documentsData=d.documents||[];renderDocs();toast('Document deleted')}catch(e){popup(e.message,'error','Delete failed')}}
 async function openHistory(id){
  try{let d=await api('getItemHistory',{householdId:hid,itemId:id}),a=d.history||[];
